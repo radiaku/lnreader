@@ -199,7 +199,10 @@ jobs:
         run: |
           mkdir -p app/build/intermediates/sourcemaps/react/release
 
+          # This fork rarely has a warm Gradle cache, and a cold build ran out
+          # of heap and metaspace with the generated project's 2 GB / 512 MB.
           ./gradlew :app:assembleRelease \
+            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g" \
             --build-cache \
             --parallel \
             -PreleaseAbiSplits=true \
