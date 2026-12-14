@@ -344,6 +344,7 @@ export interface StringMap {
   'webview.clearData': 'string';
   'webview.dataDeleted': 'string';
   'webview.enterUrl': 'string';
+  'webview.invalidUrl': 'string';
   'date.calendar.lastDay': 'string';
   'date.calendar.lastWeek': 'string';
   'date.calendar.nextDay': 'string';
